@@ -91,15 +91,9 @@ adb -s <IP>:5555 shell testgamma --wb_r 1.0 --wb_g 1.0 --wb_b 1.0 --contrast 58 
 
 Lower `target_gamma` (1.8 or 1.6) brightens shadows; `wb_* 1.0` gives a neutral white.
 
-**Ceiling mount / 180° rotation.** The `persist.sys.isflip.*`, `mirror_*` and `hwrotation*` properties **did not work** on our unit. The TXCZ settings app applies it through its *install mode* ("handstand" = ceiling), in a screen that can only be launched as root:
+**Ceiling mount / 180° rotation.** Use the projector's **own settings menu** (projection / install mode → ceiling option). That is what worked on our unit.
 
-```
-adb -s <IP>:5555 root
-adb connect <IP>:5555
-adb -s <IP>:5555 shell am start -n com.android.tv.settings/com.shzhtxcz.txbox.activity.ProjectorActivity
-```
-
-Then change the projection/install mode with left/right to the **ceiling** option. (Found by reading the app code; not yet confirmed on our unit.)
+What did **not** work: setting the `persist.sys.isflip.*`, `mirror_*` or `hwrotation*` properties, Android's `user_rotation`, or launching `ProjectorActivity` over ADB. If you changed any of those while testing, set them back to `0` and reboot.
 
 ### 7. Close it down
 
@@ -200,15 +194,9 @@ adb -s <IP>:5555 shell testgamma --wb_r 1.0 --wb_g 1.0 --wb_b 1.0 --contrast 58 
 
 Bajar `target_gamma` (1.8 o 1.6) aclara las sombras; con `wb_* 1.0` el blanco queda neutro.
 
-**Montaje en techo / giro de 180°.** Las propiedades `persist.sys.isflip.*`, `mirror_*` y `hwrotation*` **no funcionaron** en nuestra unidad. La app de ajustes de TXCZ lo aplica con su *modo de instalación* ("handstand" = techo), en una pantalla que solo se puede abrir como root:
+**Montaje en techo / giro de 180°.** Usa el **menú de ajustes del propio proyector** (modo de proyección o instalación → opción de techo). Es lo que funcionó en nuestra unidad.
 
-```
-adb -s <IP>:5555 root
-adb connect <IP>:5555
-adb -s <IP>:5555 shell am start -n com.android.tv.settings/com.shzhtxcz.txbox.activity.ProjectorActivity
-```
-
-Después, cambia el modo de proyección o instalación con izquierda/derecha hasta la opción de **techo**. (Lo encontramos leyendo el código de la app; aún sin confirmar en nuestra unidad.)
+Lo que **no** funcionó: cambiar las propiedades `persist.sys.isflip.*`, `mirror_*` o `hwrotation*`, la rotación de Android (`user_rotation`) ni abrir `ProjectorActivity` por ADB. Si cambiaste alguna al probar, vuelve a ponerla a `0` y reinicia.
 
 ### 7. Cerrarlo todo
 
