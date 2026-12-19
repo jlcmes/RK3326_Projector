@@ -1,0 +1,12 @@
+volcado_*/
+*.img
+*.tar
+*.apk
+*.apkm
+informe_*.txt
+inspeccion_*.txt
+verificacion_*.txt
+base_*.txt
+ajustes_*.txt
+*_log.txt
+apps/
