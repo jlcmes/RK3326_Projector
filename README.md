@@ -69,6 +69,7 @@ Copy the `scripts/*.bat` files into the `platform-tools` folder. All scripts ask
 | Full root dump (all partitions + boot area, SHA-256 verified) | `volcado_root.bat` | No (read only) |
 | Disable bloat/malware (menu, with undo) | `limpieza_proyector.bat` | Yes, reversible |
 | Install Projectivy, set as home, faster menus (menu, with undo) | `mejoras_proyector.bat` | Yes, reversible |
+| Brightness: LED backlight (kept) and gamma presets (until reboot), with factory restore | `brillo_proyector.bat` | Yes, reversible |
 | Save a clean baseline and check for changes later | `verificar_proyector.bat` | Only re-disables/uninstalls what changed, after asking |
 
 Extra manual commands we used:
@@ -172,6 +173,7 @@ Copia los `scripts/*.bat` en la carpeta `platform-tools`. Todos piden la IP del 
 | Volcado completo con root (todas las particiones y zona de arranque, verificado con SHA-256) | `volcado_root.bat` | No (solo lectura) |
 | Desactivar el malware y lo que sobra (menú, con deshacer) | `limpieza_proyector.bat` | Sí, reversible |
 | Instalar Projectivy, ponerlo de inicio, menús más rápidos (menú, con deshacer) | `mejoras_proyector.bat` | Sí, reversible |
+| Brillo: retroiluminación (se guarda) y gamma (hasta reiniciar), con restauración de fábrica | `brillo_proyector.bat` | Sí, reversible |
 | Guardar el estado limpio y comprobar cambios más adelante | `verificar_proyector.bat` | Solo vuelve a desactivar o quita lo que haya cambiado, preguntando antes |
 
 Comandos manuales que usamos además:
