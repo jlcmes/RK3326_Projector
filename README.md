@@ -47,11 +47,11 @@ Other notes:
 
 ### 3. Requirements
 
-- A Windows PC with [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) (e.g. in `C:\tools\platform-tools`). Linux works for `diagnostico_proyector.sh`.
+- A Windows PC with [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) (e.g. in `C:\tools\platform-tools`). Linux works for `diagnose_projector.sh`.
 - Projector and PC on the same network (temporarily).
 - A USB mouse (or a phone app acting as a Bluetooth mouse) to navigate hidden menus.
 
-Copy the `scripts/*.bat` files into the `platform-tools` folder. All scripts ask for the projector's IP (or take it as the first argument).
+Copy the `scripts/en/*.bat` files into the `platform-tools` folder (Spanish versions are in `scripts/es/`). All scripts ask for the projector's IP (or take it as the first argument).
 
 ### 4. Enable ADB (hidden menu)
 
@@ -64,13 +64,13 @@ Copy the `scripts/*.bat` files into the `platform-tools` folder. All scripts ask
 
 | Step | Script | Changes anything? |
 |---|---|---|
-| Basic report (packages, RAM, processes) | `diagnostico_proyector.bat` | No |
-| Inspect suspicious apps, permissions, connections | `inspeccion_proyector.bat` | No |
-| Full root dump (all partitions + boot area, SHA-256 verified) | `volcado_root.bat` | No (read only) |
-| Disable bloat/malware (menu, with undo) | `limpieza_proyector.bat` | Yes, reversible |
-| Install Projectivy, set as home, faster menus (menu, with undo) | `mejoras_proyector.bat` | Yes, reversible |
-| Brightness: LED backlight (kept) and gamma presets (until reboot), with factory restore | `brillo_proyector.bat` | Yes, reversible |
-| Save a clean baseline and check for changes later | `verificar_proyector.bat` | Only re-disables/uninstalls what changed, after asking |
+| Basic report (packages, RAM, processes) | `diagnose_projector.bat` | No |
+| Inspect suspicious apps, permissions, connections | `inspect_projector.bat` | No |
+| Full root dump (all partitions + boot area, SHA-256 verified) | `root_dump.bat` | No (read only) |
+| Disable bloat/malware (menu, with undo) | `cleanup_projector.bat` | Yes, reversible |
+| Install Projectivy, set as home, faster menus (menu, with undo) | `tweaks_projector.bat` | Yes, reversible |
+| Brightness: LED backlight (kept) and gamma presets (until reboot), with factory restore | `brightness_projector.bat` | Yes, reversible |
+| Save a clean baseline and check for changes later | `verify_projector.bat` | Only re-disables/uninstalls what changed, after asking |
 
 Extra manual commands we used:
 
@@ -101,7 +101,7 @@ What did **not** work: setting the `persist.sys.isflip.*`, `mirror_*` or `hwrota
 1. Turn off **Internet Adb** and **USB debugging**.
 2. Forget the Wi-Fi on the projector and **change your Wi-Fi password** (the firmware could read it).
 3. Safest use: **no Wi-Fi at all**, content over HDMI (phone with USB-C video out, console, Chromecast/Fire TV).
-4. If you want apps: put it on an **isolated guest network** and run `verificar_proyector.bat` now and then.
+4. If you want apps: put it on an **isolated guest network** and run `verify_projector.bat` now and then.
 
 ### 8. Credits and related work
 
@@ -155,7 +155,7 @@ Otras notas:
 - Proyector y PC en la misma red (temporalmente).
 - Un ratón USB (o una app del móvil que haga de ratón Bluetooth) para moverte por los menús ocultos.
 
-Copia los `scripts/*.bat` en la carpeta `platform-tools`. Todos piden la IP del proyector (o la reciben como primer argumento).
+Copia los `scripts/es/*.bat` en la carpeta `platform-tools` (las versiones en inglés están en `scripts/en/`). Todos piden la IP del proyector (o la reciben como primer argumento).
 
 ### 4. Activar ADB (menú oculto)
 

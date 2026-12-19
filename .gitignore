@@ -10,3 +10,9 @@ base_*.txt
 ajustes_*.txt
 *_log.txt
 apps/
+projector_*.txt
+baseline_*.txt
+verification_*.txt
+dump_*/
+brightness_last.txt
+brillo_ultimo.txt
